@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>韩学 & 张娅 · 婚礼邀请</title>
+  <!-- 引入优雅字体 & Font Awesome 图标库 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Dancing+Script:wght@400;600&family=Noto+Serif+SC:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #f9ede1 0%, #f3e3d5 40%, #ecd9c6 100%);
+      background-attachment: fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Noto Serif SC', 'Cormorant Garamond', serif;
+      padding: 1.5rem;
+      position: relative;
+      color: #3e2e24;
+    }
+
+    /* 精致背景纹理 (柔和光晕) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 20% 30%, rgba(255, 240, 230, 0.5) 0%, transparent 50%),
+                  radial-gradient(circle at 80% 70%, rgba(230, 210, 190, 0.4) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* 主卡片 —— 精雕细琢 */
+    .invitation {
+      position: relative;
+      z-index: 10;
+      max-width: 780px;
+      width: 100%;
+      background: rgba(255, 251, 245, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 48px 48px 48px 48px;
+      box-shadow: 0 25px 45px -12px rgba(60, 40, 20, 0.25),
+                  0 8px 18px rgba(0, 0, 0, 0.05),
+                  inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+      padding: 3rem 2.5rem;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(210, 170, 140, 0.2);
+    }
+
+    /* 装饰金线 & 角花 */
+    .invitation::after {
+      content: "❁";
+      position: absolute;
+      bottom: 20px;
+      right: 30px;
+      font-size: 2.2rem;
+      color: #c2a28b;
+      opacity: 0.25;
+      transform: rotate(10deg);
+      font-family: serif;
+    }
+
+    .invitation::before {
+      content: "❁";
+      position: absolute;
+      top: 20px;
+      left: 30px;
+      font-size: 2.2rem;
+      color: #c2a28b;
+      opacity: 0.25;
+      transform: rotate(-15deg);
+      font-family: serif;
+    }
+
+    /* 顶部花体英文 */
+    .pre-title {
+      text-align: center;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.8rem;
+      font-weight: 400;
+      color: #b28b72;
+      letter-spacing: 4px;
+      margin-bottom: 0.25rem;
+      text-shadow: 0 2px 5px rgba(180, 130, 100, 0.1);
+      word-spacing: 6px;
+    }
+
+    .pre-title i {
+      font-size: 1.2rem;
+      margin: 0 8px;
+      color: #c9aa93;
+      opacity: 0.8;
+    }
+
+    /* 主标题 —— 新人姓名 */
+    .names {
+      text-align: center;
+      margin: 0.5rem 0 0.75rem;
+    }
+
+    .names h1 {
+      font-family: 'Noto Serif SC', 'Cormorant Garamond', serif;
+      font-weight: 500;
+      font-size: clamp(2.8rem, 12vw, 4.8rem);
+      letter-spacing: 8px;
+      color: #4d3629;
+      line-height: 1.2;
+      text-shadow: 0 4px 12px rgba(150, 100, 70, 0.08);
+      margin-bottom: 0.25rem;
+    }
+
+    .and-sign {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.8rem;
+      font-weight: 400;
+      color: #a77b5f;
+      margin: -0.8rem 0 -0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .and-sign span {
+      display: inline-block;
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #c9aa93, #c9aa93, transparent);
+    }
+
+    /* 邀请短语 */
+    .invite-phrase {
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      letter-spacing: 6px;
+      color: #6e5b4e;
+      margin-top: 0.25rem;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+      font-weight: 300;
+    }
+
+    .invite-phrase i {
+      font-size: 0.8rem;
+      margin: 0 12px;
+      color: #bb9b86;
+      vertical-align: middle;
+    }
+
+    /* 日期与地点卡片 (信息核心) */
+    .info-panel {
+      background: rgba(250, 240, 230, 0.4);
+      border-radius: 40px;
+      padding: 1.8rem 1.5rem;
+      margin: 1.2rem 0 1.8rem;
+      border: 1px solid rgba(200, 160, 130, 0.25);
+      box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.8), 0 8px 14px -8px rgba(100, 60, 30, 0.1);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    .date-block {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: center;
+      gap: 0.5rem 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .big-date {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.2rem;
+      font-weight: 400;
+      color: #5f4032;
+      line-height: 1;
+      letter-spacing: 2px;
+    }
+
+    .date-detail {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.3rem;
+      color: #7b5e4c;
+      font-weight: 300;
+    }
+
+    .time-location {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 1.2rem 2.5rem;
+    }
+
+    .time-box, .location-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.2rem;
+      background: rgba(255, 250, 240, 0.5);
+      padding: 0.6rem 1.5rem;
+      border-radius: 60px;
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      border: 1px solid rgba(210, 170, 140, 0.3);
+    }
+
+    .time-box i, .location-box i {
+      color: #b28b72;
+      font-size: 1.4rem;
+      width: 1.8rem;
+      text-align: center;
+    }
+
+    .location-box {
+      font-family: 'Noto Serif SC', serif;
+    }
+
+    .location-box span {
+      line-height: 1.4;
+    }
+
+    /* 倒计时区域 —— 温馨提醒 */
+    .countdown-section {
+      margin: 2.2rem 0 1.5rem;
+      text-align: center;
+    }
+
+    .countdown-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      letter-spacing: 5px;
+      color: #7b6b5e;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+      font-weight: 400;
+    }
+
+    .countdown-grid {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem 1.8rem;
+      flex-wrap: wrap;
+    }
+
+    .count-item {
+      min-width: 70px;
+      background: rgba(240, 225, 210, 0.3);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      padding: 0.5rem 0.2rem;
+      border-radius: 24px;
+      border: 1px solid rgba(190, 150, 120, 0.2);
+    }
+
+    .count-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.6rem;
+      font-weight: 500;
+      color: #4f3527;
+      line-height: 1.2;
+    }
+
+    .count-label {
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      color: #8b6f5c;
+      text-transform: uppercase;
+    }
+
+    /* 敬邀与落款 */
+    .closing {
+      text-align: center;
+      margin-top: 2.2rem;
+      border-top: 1px dashed #dac2b2;
+      padding-top: 2rem;
+    }
+
+    .closing p {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1rem;
+      color: #5f4b3e;
+      letter-spacing: 2px;
+    }
+
+    .signature {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.5rem;
+      color: #8f6e58;
+      margin: 0.5rem 0 0.2rem;
+      font-weight: 400;
+    }
+
+    .footer-note {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: #9b887a;
+    }
+
+    .footer-note i {
+      margin-right: 6px;
+      color: #b59b88;
+    }
+
+    /* 响应式微调 */
+    @media (max-width: 550px) {
+      body {
+        padding: 1rem;
+      }
+      .invitation {
+        padding: 2.2rem 1.5rem;
+        border-radius: 36px;
+      }
+      .names h1 {
+        letter-spacing: 4px;
+      }
+      .big-date {
+        font-size: 2.5rem;
+      }
+      .time-box, .location-box {
+        font-size: 1rem;
+        padding: 0.5rem 1rem;
+      }
+      .count-number {
+        font-size: 2rem;
+      }
+      .signature {
+        font-size: 2rem;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .invitation {
+        padding: 1.8rem 1rem;
+      }
+      .pre-title {
+        font-size: 1.5rem;
+      }
+      .date-block {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.2rem;
+      }
+    }
+
+    /* 点缀花饰 */
+    .floral-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 15px 0 5px;
+    }
+    .floral-divider i {
+      color: #c8aa97;
+      font-size: 1rem;
+      margin: 0 6px;
+    }
+    .floral-divider .line {
+      width: 50px;
+      height: 1px;
+      background: #dac2b2;
+    }
+
+    /* 保存日期小贴士 */
+    .save-tip {
+      margin-top: 0.8rem;
+      font-size: 0.85rem;
+      color: #aa8c7a;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+<div class="invitation">
+
+  <!-- 上方英文手写体 -->
+  <div class="pre-title">
+    <i class="fas fa-feather-alt"></i> Save the Date <i class="fas fa-feather-alt"></i>
+  </div>
+
+  <!-- 花饰分隔 -->
+  <div class="floral-divider">
+    <span class="line"></span>
+    <i class="fas fa-heart" style="font-size: 0.9rem;"></i>
+    <i class="fas fa-leaf" style="font-size: 0.8rem; opacity: 0.7;"></i>
+    <span class="line"></span>
+  </div>
+
+  <!-- 新郎 & 新娘 姓名 -->
+  <div class="names">
+    <h1>韩学 <span style="font-family: 'Dancing Script', cursive; font-weight: 400; margin:0 0.2rem;">&</span> 张娅</h1>
+  </div>
+
+  <div class="and-sign">
+    <span></span>
+    <i class="fas fa-infinity" style="font-size: 1.2rem; color: #b28b72;"></i>
+    <span></span>
+  </div>
+
+  <div class="invite-phrase">
+    <i class="fas fa-circle" style="font-size: 0.4rem;"></i> 诚挚邀请您见证我们的婚礼 <i class="fas fa-circle" style="font-size: 0.4rem;"></i>
+  </div>
+
+  <!-- 核心信息面板 -->
+  <div class="info-panel">
+    <div class="date-block">
+      <div class="big-date">2028.04.12</div>
+      <div class="date-detail">星期三 · 暮春之约</div>
+    </div>
+
+    <div class="time-location">
+      <div class="time-box">
+        <i class="far fa-clock"></i>
+        <span>下午 5:00 · 仪式</span>
+      </div>
+      <div class="location-box">
+        <i class="fas fa-map-pin"></i>
+        <span>杭州 · 西溪悦榕庄<br><span style="font-size:0.85rem; opacity:0.9;">宴会厅 · 水云间</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 倒计时：距离幸福时刻 -->
+  <div class="countdown-section">
+    <div class="countdown-title">
+      <i class="far fa-calendar-alt" style="margin-right: 8px;"></i> 距离婚礼还有
+    </div>
+    <div class="countdown-grid" id="countdownContainer">
+      <!-- 由js动态渲染，避免闪现 -->
+      <div class="count-item"><div class="count-number">—</div><div class="count-label">天</div></div>
+      <div class="count-item"><div class="count-number">—</div><div class="count-label">时</div></div>
+      <div class="count-item"><div class="count-number">—</div><div class="count-label">分</div></div>
+      <div class="count-item"><div class="count-number">—</div><div class="count-label">秒</div></div>
+    </div>
+  </div>
+
+  <!-- 敬邀结语 -->
+  <div class="closing">
+    <p>— 以爱为名 · 共赴余生 —</p>
+    <div class="signature">
+      韩学 & 张娅
+    </div>
+    <div class="footer-note">
+      <span><i class="fas fa-envelope-open-text"></i> 敬请正装出席</span>
+      <span><i class="fas fa-glass-cheers"></i> 晚宴 · 同庆</span>
+    </div>
+    <div class="save-tip">
+      <i class="far fa-heart" style="margin:0 4px;"></i> 愿您携此请柬，见证我们的重要时刻 <i class="far fa-heart" style="margin:0 4px;"></i>
+    </div>
+  </div>
+
+  <!-- 底部极细装饰 -->
+  <div style="text-align: center; margin-top: 16px; opacity: 0.4; font-size: 0.7rem; letter-spacing: 4px;">
+    ✦  HAN  &  ZHANG  ✦
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ---------- 浪漫倒计时 · 目标 2028年4月12日 17:00 (北京时间) ----------
+    // 使用 ISO 字符串明确时区 +08:00
+    const weddingDate = new Date("2028-04-12T17:00:00+08:00");
+    
+    const daysEl = document.querySelectorAll('.count-number')[0];
+    const hoursEl = document.querySelectorAll('.count-number')[1];
+    const minutesEl = document.querySelectorAll('.count-number')[2];
+    const secondsEl = document.querySelectorAll('.count-number')[3];
+    
+    // 如果找不到元素 (防御)
+    if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
+
+    function updateCountdown() {
+      const now = new Date();
+      const diff = weddingDate - now; // 毫秒差
+      
+      if (diff <= 0) {
+        // 如果已经过了婚礼时间，显示甜蜜祝福
+        daysEl.textContent = '🎉';
+        hoursEl.textContent = '我';
+        minutesEl.textContent = '们';
+        secondsEl.textContent = '❤️';
+        // 修改标签文字
+        document.querySelectorAll('.count-label')[0].textContent = '婚';
+        document.querySelectorAll('.count-label')[1].textContent = '礼';
+        document.querySelectorAll('.count-label')[2].textContent = '日';
+        document.querySelectorAll('.count-label')[3].textContent = '!';
+        return;
+      }
+      
+      // 计算剩余时间
+      const totalSeconds = Math.floor(diff / 1000);
+      const days = Math.floor(totalSeconds / (3600 * 24));
+      const hours = Math.floor((totalSeconds % (3600 * 24)) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+      
+      // 补零显示 (美观)
+      daysEl.textContent = days;
+      hoursEl.textContent = hours.toString().padStart(2, '0');
+      minutesEl.textContent = minutes.toString().padStart(2, '0');
+      secondsEl.textContent = seconds.toString().padStart(2, '0');
+      
+      // 确保标签保持原样 (万一被覆盖过)
+      const labels = document.querySelectorAll('.count-label');
+      if (labels.length >= 4) {
+        labels[0].textContent = '天';
+        labels[1].textContent = '时';
+        labels[2].textContent = '分';
+        labels[3].textContent = '秒';
+      }
+    }
+    
+    // 立即执行一次
+    updateCountdown();
+    // 每秒更新
+    const timer = setInterval(updateCountdown, 1000);
+    
+    // 可选：如果页面卸载时清理定时器 (好习惯)
+    window.addEventListener('beforeunload', function() {
+      clearInterval(timer);
+    });
+    
+    // 额外优雅细节: 显示农历 / 节气氛围 (简单加一句)
+    // 无需额外操作，但我们可以把星期三和暮春之约体现
+    
+    // 地址/地图点击复制？不需要，但可以增强为轻提示 (可选)
+    // 保持纯净
+  })();
+</script>
+
+<!-- 附加一点氛围: 点击任何地方无动作，纯粹欣赏 -->
+</body>
+</html>
